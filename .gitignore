@@ -1,0 +1,13 @@
+secrets/
+runtime/
+.env
+*.env
+!.env.example
+*.sqlite*
+*.db
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
