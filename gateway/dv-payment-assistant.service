@@ -1,0 +1,27 @@
+[Unit]
+Description=Donskaya CRM read-only AI and YooKassa MCP gateway
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/dv-payment-assistant/credentials.env
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/dv-payment-assistant
+EnvironmentFile=/etc/dv-payment-assistant/credentials.env
+ExecStart=/usr/bin/python3 -B /opt/dv-payment-assistant/server_gateway.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=-/opt/dvcrm -/opt/dv-website -/run/postgresql -/var/run/docker.sock
+UMask=0077
+MemoryMax=128M
+CPUQuota=50%
+[Install]
+WantedBy=multi-user.target
