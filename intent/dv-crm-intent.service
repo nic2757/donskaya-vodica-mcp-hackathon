@@ -1,0 +1,19 @@
+[Unit]
+Description=Donskaya CRM read-only tool selector on Lenya NL
+After=network.target ollama.service
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/dv-crm-intent
+ExecStart=/usr/bin/python3 -B /opt/dv-crm-intent/intent.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=-/etc/lenya-nl-copy -/opt/lenya-nl-copy -/var/lib/lenya-nl-copy
+MemoryMax=128M
+CPUQuota=50%
+[Install]
+WantedBy=multi-user.target
